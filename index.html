@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MathQuest Kids — Toán Tư Duy Cấp 1 (Song Ngữ Anh - Việt)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="confetti-container" aria-hidden="true"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-home" class="brand-btn" title="Home">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="42" height="42" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="30" r="24" fill="#0095ff" stroke="#1e293b" stroke-width="2.5"/>
+            <ellipse cx="32" cy="34" rx="19" ry="17" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+            <!-- Spider-Doraemon red mask band -->
+            <path d="M13 24 Q32 14 51 24 Q49 34 32 33 Q15 34 13 24 Z" fill="#dc2626" stroke="#1e293b" stroke-width="1.8"/>
+            <!-- Spider eyes -->
+            <path d="M19 23 Q26 21 28 28 Q21 30 19 23 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+            <path d="M45 23 Q38 21 36 28 Q43 30 45 23 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+            <!-- Whiskers & smile -->
+            <circle cx="32" cy="33" r="3.5" fill="#e11d48" stroke="#1e293b" stroke-width="1.5"/>
+            <path d="M22 40 Q32 47 42 40" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Red collar & golden bell -->
+            <rect x="16" y="48" width="32" height="5" rx="2.5" fill="#dc2626" stroke="#1e293b" stroke-width="1.5"/>
+            <circle cx="32" cy="54" r="5" fill="#fbbf24" stroke="#1e293b" stroke-width="1.8"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">MathQuest</span>
+          <span class="brand-sub" data-i18n="brandSub">Toán Tư Duy Cấp 1</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="topbar-center">
+      <!-- Language Switcher: VI | EN | Bilingual -->
+      <div class="lang-switch" role="group" aria-label="Language Switch">
+        <button class="lang-btn" data-lang="vi">🇻🇳 Việt</button>
+        <button class="lang-btn" data-lang="en">🇬🇧 Eng</button>
+        <button class="lang-btn active" data-lang="bi">🌐 Song ngữ</button>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="stat-pill streak-pill" title="Daily Streak">
+        <span class="stat-icon">🔥</span>
+        <span id="streak-count">1</span>
+        <span class="stat-label" data-i18n="streakUnit">ngày</span>
+      </div>
+      <div class="stat-pill star-pill" title="Total Stars">
+        <span class="stat-icon">⭐</span>
+        <span id="star-count">0</span>
+      </div>
+      <button id="btn-rewards" class="icon-btn" title="Bộ sưu tập & Phần thưởng">
+        <span>🏆</span>
+      </button>
+      <button id="btn-parent-tab" class="parent-tab-btn" title="Khu vực Phụ huynh & Phản hồi">
+        <span>👨‍👩‍👧</span>
+        <span data-i18n="parentTab">Phụ huynh</span>
+      </button>
+      <button id="btn-sound" class="icon-btn" title="Âm thanh">
+        <span id="sound-icon">🔊</span>
+      </button>
+      <button id="btn-profile" class="avatar-pill" title="Hồ sơ học tập">
+        <span id="header-avatar">🦊</span>
+        <span id="header-name">Bé Yêu</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <!-- VIEW 0: USER & PASSWORD LOGIN -->
+    <section id="view-login" class="view">
+      <div class="login-card" style="max-width:480px;">
+        <div class="login-header">
+          <div class="login-mascot-wrap">
+            <svg width="86" height="86" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="30" r="24" fill="#0095ff" stroke="#1e293b" stroke-width="2.5"/>
+              <ellipse cx="32" cy="34" rx="19" ry="17" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <path d="M13 24 Q32 14 51 24 Q49 34 32 33 Q15 34 13 24 Z" fill="#dc2626" stroke="#1e293b" stroke-width="1.8"/>
+              <path d="M19 23 Q26 21 28 28 Q21 30 19 23 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+              <path d="M45 23 Q38 21 36 28 Q43 30 45 23 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+              <circle cx="32" cy="33" r="3.5" fill="#e11d48" stroke="#1e293b" stroke-width="1.5"/>
+              <path d="M22 40 Q32 47 42 40" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+              <rect x="16" y="48" width="32" height="5" rx="2.5" fill="#dc2626" stroke="#1e293b" stroke-width="1.5"/>
+              <circle cx="32" cy="54" r="5" fill="#fbbf24" stroke="#1e293b" stroke-width="1.8"/>
+            </svg>
+          </div>
+          <div class="login-badge">🕸️ Doraemon Nhện • Toán Tư Duy 500 Câu</div>
+          <h1>Đăng nhập / Sign In</h1>
+          <p>Nhập Tên đăng nhập & Mật khẩu được cấp để vào học hoặc quản lý hệ thống.</p>
+        </div>
+
+        <form id="form-user-login" class="login-form">
+          <div class="form-group">
+            <label for="login-username">Tên đăng nhập (Username) *</label>
+            <input type="text" id="login-username" required autocomplete="username" placeholder="VD: admin hoặc bean..." />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Mật khẩu (Password) *</label>
+            <input type="password" id="login-password" required autocomplete="current-password" placeholder="Nhập mật khẩu..." />
+          </div>
+          <div id="login-error" style="color:#ef4444;font-weight:800;font-size:0.88rem;margin-bottom:10px;"></div>
+          <button type="submit" class="btn-primary login-submit-btn">
+            🔐 <span>Đăng nhập ngay / Sign In</span>
+          </button>
+        </form>
+
+        <div class="login-helper-box">
+          <div>🔒 <strong>Tài khoản được cấp bởi Quản trị viên.</strong></div>
+          <div>Nếu bé chưa có tài khoản, vui lòng liên hệ Quản trị viên để được cấp User & Mật khẩu.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: HOME / GRADE & STAGE MAP -->
+    <section id="view-home" class="view active">
+      <!-- Welcome & Daily Mission Banner -->
+      <div class="hero-banner">
+        <div class="hero-buddy">
+          <div class="buddy-circle" id="hero-buddy-icon">🦊</div>
+          <div class="buddy-speech" id="buddy-speech">
+            Chào bạn nhỏ! Hôm nay mình cùng chinh phục Toán Tư Duy nhé!
+          </div>
+        </div>
+
+        <div class="daily-mission-card">
+          <div class="mission-header">
+            <span class="mission-badge" data-i18n="dailyMissionTitle">🎯 Nhiệm vụ hôm nay</span>
+            <span class="mission-reward">+20 ⭐</span>
+          </div>
+          <div class="mission-desc" id="daily-mission-text">Hoàn thành 1 chặng bất kỳ hôm nay</div>
+          <div class="mission-progress-wrap">
+            <div class="mission-progress-bar">
+              <div class="mission-progress-fill" id="daily-progress-fill" style="width: 0%"></div>
+            </div>
+            <span class="mission-progress-text" id="daily-progress-text">0/1</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grade Selector Tabs (Grade 1 to 5) -->
+      <div class="section-header">
+        <h2 data-i18n="chooseGrade">Chọn lớp học của con</h2>
+      </div>
+      <div class="grade-tabs" id="grade-tabs">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Grade Info & Stage Progression Map -->
+      <div class="grade-board" id="grade-board">
+        <div class="grade-board-header">
+          <div>
+            <h3 id="current-grade-title">Lớp 1 — Khám phá số & Hình khối</h3>
+            <p id="current-grade-desc">Tư duy quy luật, đếm hình và so sánh logic</p>
+          </div>
+          <div class="grade-stars-summary">
+            <span>⭐</span>
+            <span id="grade-stars-earned">0</span> / <span id="grade-stars-total">12</span>
+          </div>
+        </div>
+
+        <div class="stages-grid" id="stages-grid">
+          <!-- 4 Stages per grade populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: QUIZ / THINKING MATH ARENA -->
+    <section id="view-quiz" class="view">
+      <div class="quiz-topbar">
+        <button id="btn-quit-quiz" class="btn-secondary small">
+          ← <span data-i18n="backToMap">Quay lại</span>
+        </button>
+        <div class="quiz-progress-container">
+          <div class="quiz-stage-label" id="quiz-stage-label">Lớp 1 • Chặng 1</div>
+          <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="quiz-progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="quiz-stats">
+          <span class="combo-badge" id="combo-badge" style="display:none;">🔥 x2</span>
+          <span class="quiz-q-counter" id="quiz-q-counter">1 / 5</span>
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <div class="question-meta">
+          <span class="q-type-tag" id="q-type-tag">🧩 Quy luật</span>
+          <button id="btn-hint" class="btn-hint">💡 <span data-i18n="hintBtn">Gợi ý</span></button>
+        </div>
+
+        <div class="question-prompt" id="question-prompt">
+          <!-- Bilingual or single-language prompt -->
+        </div>
+
+        <div class="question-visual" id="question-visual">
+          <!-- Optional SVG / Visual diagram -->
+        </div>
+
+        <div class="hint-box" id="hint-box" style="display:none;"></div>
+
+        <div class="options-grid" id="options-grid">
+          <!-- 4 answer buttons -->
+        </div>
+
+        <div class="feedback-panel" id="feedback-panel" style="display:none;">
+          <div class="feedback-header" id="feedback-header"></div>
+          <div class="feedback-explain" id="feedback-explain"></div>
+          <button id="btn-next-q" class="btn-primary next-btn">
+            <span data-i18n="nextQuestion">Câu tiếp theo</span> →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: STAGE COMPLETE & REWARD CHEST -->
+    <section id="view-stage-result" class="view">
+      <div class="result-card">
+        <div class="result-stars" id="result-stars">⭐⭐⭐</div>
+        <h2 id="result-title">Tuyệt vời! Con đã hoàn thành chặng!</h2>
+        <p id="result-subtitle">Con trả lời đúng 5/5 câu hỏi tư duy</p>
+
+        <div class="reward-earned-box">
+          <div class="reward-item">
+            <span class="reward-big-icon">⭐</span>
+            <span class="reward-value" id="earned-stars-val">+15</span>
+            <span class="reward-label" data-i18n="starsEarned">Sao thưởng</span>
+          </div>
+          <div class="reward-item">
+            <span class="reward-big-icon">🎯</span>
+            <span class="reward-value" id="earned-accuracy-val">100%</span>
+            <span class="reward-label" data-i18n="accuracy">Độ chính xác</span>
+          </div>
+        </div>
+
+        <!-- Treasure Chest Unlock -->
+        <div class="chest-section" id="chest-section">
+          <div class="chest-box" id="chest-box">
+            <button id="btn-open-chest" class="chest-btn">
+              <span class="chest-emoji">🎁</span>
+              <span class="chest-cta" data-i18n="openChest">Mở rương kho báu giai đoạn!</span>
+            </button>
+          </div>
+          <div class="chest-reward-reveal" id="chest-reward-reveal" style="display:none;">
+            <div class="unlocked-sticker" id="unlocked-sticker-icon">🐉</div>
+            <div class="unlocked-sticker-name" id="unlocked-sticker-name">Rồng Con Thông Minh</div>
+            <div class="unlocked-sticker-note" data-i18n="addedToCollection">Đã thêm vào bộ sưu tập của con!</div>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button id="btn-replay-stage" class="btn-secondary">
+            🔄 <span data-i18n="playAgain">Làm lại chặng</span>
+          </button>
+          <button id="btn-result-home" class="btn-primary">
+            🗺️ <span data-i18n="backToMap">Về bản đồ chặng</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: REWARDS & TROPHY ROOM -->
+    <section id="view-rewards" class="view">
+      <div class="rewards-header">
+        <button id="btn-rewards-back" class="btn-secondary small">
+          ← <span data-i18n="backToMap">Quay lại</span>
+        </button>
+        <h2 data-i18n="trophyRoomTitle">🏆 Phòng Truyền Thống & Thú Cưng</h2>
+      </div>
+
+      <div class="rewards-grid-layout">
+        <div class="rewards-panel">
+          <h3 data-i18n="companionsTitle">🐾 Bạn đồng hành (Nhấn để chọn)</h3>
+          <p class="panel-sub" data-i18n="companionsSub">Hoàn thành các giai đoạn hoặc tích lũy sao để mở khóa!</p>
+          <div class="stickers-grid" id="stickers-grid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="rewards-panel">
+          <h3 data-i18n="milestonesTitle">🎖️ Huy hiệu giai đoạn</h3>
+          <p class="panel-sub" data-i18n="milestonesSub">Mỗi lớp có 4 giai đoạn chinh phục</p>
+          <div class="milestones-list" id="milestones-list">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: PARENT TAB (ANALYTICS, USER MANAGEMENT & COMMUNITY FEEDBACK) -->
+    <section id="view-parent" class="view">
+      <div class="rewards-header">
+        <button id="btn-parent-back" class="btn-secondary small">
+          ← <span data-i18n="backToMap">Quay lại</span>
+        </button>
+        <h2 data-i18n="parentDashboardTitle">👨‍👩‍👧 Góc Phụ Huynh & Cộng Đồng</h2>
+      </div>
+
+      <div class="parent-grid-layout">
+        <!-- Left Column: Analytics & User Management -->
+        <div class="rewards-panel">
+          <h3 data-i18n="progressReportTitle">📊 Báo cáo học tập của bé</h3>
+          <p class="panel-sub" id="parent-student-meta">Học sinh: Bé Yêu</p>
+
+          <div class="parent-summary-grid">
+            <div class="summary-box">
+              <div class="summary-val" id="p-sum-stars">0 ⭐</div>
+              <div class="summary-lbl" data-i18n="totalStars">Tổng sao</div>
+            </div>
+            <div class="summary-box">
+              <div class="summary-val" id="p-sum-solved">0 / 500</div>
+              <div class="summary-lbl" data-i18n="questionsSolved">Câu đã giải</div>
+            </div>
+            <div class="summary-box">
+              <div class="summary-val" id="p-sum-streak">1 🔥</div>
+              <div class="summary-lbl" data-i18n="dailyStreakLbl">Chuỗi ngày</div>
+            </div>
+          </div>
+
+          <div class="grade-progress-bars" id="parent-grade-bars">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="parent-actions-row">
+            <button id="btn-switch-user" class="btn-secondary small">
+              🚪 <span>Đăng xuất / Đổi tài khoản</span>
+            </button>
+            <button id="btn-export-backup" class="btn-secondary small">
+              💾 <span data-i18n="exportBackupBtn">Sao lưu dữ liệu</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Community Feedback -->
+        <div class="rewards-panel">
+          <h3 data-i18n="feedbackTitle">💬 Gửi phản hồi về cho tác giả</h3>
+          <p class="panel-sub" data-i18n="feedbackSub">Góp ý tính năng, báo lỗi hoặc đóng góp thêm câu hỏi Toán tư duy cho cộng đồng!</p>
+
+          <form id="form-feedback" class="feedback-form">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="fb-type" data-i18n="fbTypeLabel">Loại phản hồi</label>
+                <select id="fb-type">
+                  <option value="Góp ý cải tiến">💡 Góp ý cải tiến / Suggestion</option>
+                  <option value="Đóng góp câu hỏi">➕ Đóng góp câu hỏi mới / New Question</option>
+                  <option value="Báo lỗi câu hỏi">🐛 Báo lỗi câu hỏi / Bug Report</option>
+                  <option value="Cảm nhận">❤️ Cảm nhận / Testimonial</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="fb-grade" data-i18n="fbGradeLabel">Lớp liên quan</label>
+                <select id="fb-grade">
+                  <option value="Chung">Chung / General</option>
+                  <option value="Lớp 1">Lớp 1 / Grade 1</option>
+                  <option value="Lớp 2">Lớp 2 / Grade 2</option>
+                  <option value="Lớp 3">Lớp 3 / Grade 3</option>
+                  <option value="Lớp 4">Lớp 4 / Grade 4</option>
+                  <option value="Lớp 5">Lớp 5 / Grade 5</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="fb-message" data-i18n="fbMsgLabel">Nội dung phản hồi *</label>
+              <textarea id="fb-message" rows="3" required placeholder="Nhập góp ý hoặc câu hỏi bạn muốn đóng góp..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="fb-contact" data-i18n="fbContactLabel">Tên / Liên hệ (tùy chọn)</label>
+              <input type="text" id="fb-contact" placeholder="Tên phụ huynh hoặc email/SĐT..." />
+            </div>
+
+            <button type="submit" class="btn-primary" style="width:100%;">
+              📨 <span data-i18n="sendFeedbackBtn">Gửi phản hồi ngay</span>
+            </button>
+            <div id="fb-status" class="fb-status"></div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ADMIN ONLY: User & Password Management Panel -->
+      <div id="admin-users-panel" class="rewards-panel" style="display:none;margin-top:20px;">
+        <h3>🔑 Quản lý cấp User & Mật khẩu (Admin)</h3>
+        <p class="panel-sub">Tạo tài khoản mới cho phụ huynh/học sinh, khóa/mở khóa tài khoản và đồng bộ với tab <code>Users</code> trên Google Sheet.</p>
+
+        <form id="form-admin-create-user" class="admin-create-form">
+          <div class="form-row-4">
+            <div class="form-group">
+              <label for="adm-username">Username *</label>
+              <input type="text" id="adm-username" required placeholder="VD: minh_lop3" />
+            </div>
+            <div class="form-group">
+              <label for="adm-password">Mật khẩu *</label>
+              <input type="text" id="adm-password" required placeholder="VD: 123456" />
+            </div>
+            <div class="form-group">
+              <label for="adm-name">Tên bé *</label>
+              <input type="text" id="adm-name" required placeholder="VD: Bé Minh" />
+            </div>
+            <div class="form-group">
+              <label for="adm-grade">Lớp</label>
+              <select id="adm-grade">
+                <option value="1">Lớp 1</option>
+                <option value="2">Lớp 2</option>
+                <option value="3">Lớp 3</option>
+                <option value="4">Lớp 4</option>
+                <option value="5">Lớp 5</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary small">➕ Cấp User & Mật khẩu mới</button>
+          <span id="adm-create-status" style="margin-left:10px;font-weight:800;font-size:0.86rem;color:#059669;"></span>
+        </form>
+
+        <div class="admin-users-table-wrap">
+          <table class="admin-users-table">
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Mật khẩu</th>
+                <th>Tên bé</th>
+                <th>Lớp</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="admin-users-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Kid-Safe Parent Gate Modal -->
+  <div id="parent-gate-modal" class="modal-backdrop" style="display:none;">
+    <div class="modal-card" style="max-width:380px;text-align:center;">
+      <div class="modal-header">
+        <h3 data-i18n="parentGateTitle">🔒 Xác nhận Phụ huynh</h3>
+        <button id="btn-close-gate" class="close-modal-btn">✕</button>
+      </div>
+      <p style="font-weight:700;color:#64748b;margin-bottom:12px;" data-i18n="parentGateDesc">
+        Vui lòng giải phép tính nhỏ để vào Góc Phụ Huynh:
+      </p>
+      <div id="gate-question" style="font-size:1.5rem;font-weight:900;color:#2563eb;margin-bottom:12px;">14 + 27 = ?</div>
+      <div class="name-input-row">
+        <input type="number" id="gate-answer" placeholder="Nhập đáp án..." />
+        <button id="btn-verify-gate" class="btn-primary small">Mở</button>
+      </div>
+      <div id="gate-error" style="color:#ef4444;font-weight:800;font-size:0.85rem;"></div>
+    </div>
+  </div>
+
+  <!-- Profile / Parent Summary Modal -->
+  <div id="profile-modal" class="modal-backdrop" style="display:none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 data-i18n="profileTitle">👤 Hồ sơ học tập của bé</h3>
+        <button id="btn-close-profile" class="close-modal-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="input-label" data-i18n="childNameLabel">Tên của bé:</label>
+        <div class="name-input-row">
+          <input type="text" id="input-child-name" maxlength="20" placeholder="Bé Yêu" />
+          <button id="btn-save-name" class="btn-primary small" data-i18n="saveBtn">Lưu</button>
+        </div>
+
+        <label class="input-label" data-i18n="chooseAvatarLabel">Chọn hình đại diện dễ nhận dạng:</label>
+        <div id="profile-avatar-grid" class="avatar-picker-grid"></div>
+
+        <div class="parent-summary-grid">
+          <div class="summary-box">
+            <div class="summary-val" id="sum-stages">0 / 20</div>
+            <div class="summary-lbl" data-i18n="stagesCleared">Chặng hoàn thành</div>
+          </div>
+          <div class="summary-box">
+            <div class="summary-val" id="sum-questions">0</div>
+            <div class="summary-lbl" data-i18n="questionsSolved">Câu đã giải</div>
+          </div>
+          <div class="summary-box">
+            <div class="summary-val" id="sum-stars">0 ⭐</div>
+            <div class="summary-lbl" data-i18n="totalStars">Tổng sao</div>
+          </div>
+        </div>
+
+        <div class="sync-box" style="margin-bottom:16px;padding:12px;background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0;">
+          <label class="input-label" style="font-size:0.88rem;" for="input-sync-url">☁️ Google Apps Script URL (Đồng bộ Sheet):</label>
+          <div class="name-input-row" style="margin-bottom:6px;">
+            <input type="url" id="input-sync-url" placeholder="https://script.google.com/macros/s/.../exec" style="font-size:0.85rem;" />
+            <button id="btn-save-sync" class="btn-secondary small">☁️ Lưu</button>
+          </div>
+          <div id="sync-status" style="font-size:0.78rem;color:#64748b;font-weight:700;"></div>
+        </div>
+
+        <div class="modal-footer-actions">
+          <button id="btn-reset-progress" class="btn-danger-outline" data-i18n="resetProgress">
+            🗑️ Đặt lại tiến trình
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="data/questions.js"></script>
+  <script src="js/sync.js"></script>
+  <script src="js/rewards.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
