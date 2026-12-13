@@ -127,6 +127,7 @@
   let quizSession = null;
   let parentUnlocked = false;
   let gateExpected = 41;
+  let selectedLevel = 'all';
 
   const $ = (id) => document.getElementById(id);
 
@@ -213,6 +214,15 @@
       const doneCount = prog && prog.solvedCount ? Math.min(prog.solvedCount, stage.questions.length) : 0;
       totalGradeStars += earnedStars;
 
+      const stageLevel = stage.level || 'medium';
+      if (selectedLevel !== 'all' && stageLevel !== selectedLevel) return;
+
+      const lvlLabel = stageLevel === 'easy'
+        ? '🌱 Dễ / Easy'
+        : stageLevel === 'hard'
+          ? '🔥 Khó / Hard'
+          : '⚡ Trung bình / Medium';
+
       const starStr = '⭐'.repeat(earnedStars) + '☆'.repeat(3 - earnedStars);
       const card = document.createElement('div');
       card.className = `stage-card ${earnedStars > 0 ? 'completed' : ''}`;
@@ -221,6 +231,7 @@
           <span class="stage-icon">${stage.icon}</span>
           <span class="stage-stars">${starStr}</span>
         </div>
+        <span class="level-pill ${stageLevel}">${lvlLabel}</span>
         <div class="stage-title">${I18N.pickInline(stage.title)}</div>
         <div class="stage-desc">${I18N.pickInline(stage.desc)} <br/><small>(${doneCount}/${stage.questions.length} câu)</small></div>
         <div class="stage-reward-tag">🎖️ ${I18N.pickInline(stage.rewardBadge)}</div>
@@ -317,9 +328,9 @@
     });
 
     if (isCorrect) {
-      SoundFX.correct();
       quizSession.correctCount += 1;
       quizSession.combo += 1;
+      SoundFX.correct(quizSession.combo);
       const bonus = quizSession.combo >= 2 ? 4 : 3;
       quizSession.starsEarned += bonus;
       state.questionsSolved += 1;
@@ -821,6 +832,24 @@
       SoundFX.click();
       const box = $('hint-box');
       box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    });
+
+    if ($('btn-speak-q')) {
+      $('btn-speak-q').addEventListener('click', () => {
+        if (!quizSession || !state) return;
+        const q = quizSession.questions[quizSession.index];
+        SoundFX.speak(q.prompt.vi, q.prompt.en, state.lang);
+      });
+    }
+
+    document.querySelectorAll('#level-filter-bar .level-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        SoundFX.click();
+        selectedLevel = btn.dataset.level;
+        document.querySelectorAll('#level-filter-bar .level-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderStages();
+      });
     });
 
     $('btn-next-q').addEventListener('click', () => {
