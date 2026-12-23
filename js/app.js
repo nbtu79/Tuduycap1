@@ -9,33 +9,38 @@
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   }
 
+  async function sha256(str) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+  }
+
   function defaultAccounts() {
     return [
       {
         username: 'admin',
-        password: 'toanhoc2026',
+        pwHash: '10b50bd497a5200fb46e4b2264f8e33b5bf5cf100ca3f9584d9223710673cf21',
         role: 'admin',
         student_name: 'Quản trị viên',
         parent_contact: 'Admin',
         grade: 1,
-        avatar: '🦉',
+        avatar: 'svg:dora-spider',
         status: 'active'
       },
       {
         username: 'bean',
-        password: '123456',
+        pwHash: '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92',
         role: 'student',
         student_name: 'Bé An',
         parent_contact: 'Mẹ Lan',
         grade: 2,
-        avatar: '🦊',
+        avatar: 'svg:astro-cat',
         status: 'active'
       },
-      { username: 'hocsinh1', password: 'Toan1@2026', role: 'student', student_name: 'Học sinh Lớp 1', parent_contact: '', grade: 1, avatar: '🦊', status: 'active' },
-      { username: 'hocsinh2', password: 'Toan2@2026', role: 'student', student_name: 'Học sinh Lớp 2', parent_contact: '', grade: 2, avatar: '🦉', status: 'active' },
-      { username: 'hocsinh3', password: 'Toan3@2026', role: 'student', student_name: 'Học sinh Lớp 3', parent_contact: '', grade: 3, avatar: '🐱', status: 'active' },
-      { username: 'hocsinh4', password: 'Toan4@2026', role: 'student', student_name: 'Học sinh Lớp 4', parent_contact: '', grade: 4, avatar: '🤖', status: 'active' },
-      { username: 'hocsinh5', password: 'Toan5@2026', role: 'student', student_name: 'Học sinh Lớp 5', parent_contact: '', grade: 5, avatar: '🐉', status: 'active' }
+      { username: 'hocsinh1', pwHash: '88bbb5e07f2ab8c07160ff2af69f648b9a982d0b37b0a0f266d45442916743d1', role: 'student', student_name: 'Học sinh Lớp 1', parent_contact: '', grade: 1, avatar: '🦊', status: 'active' },
+      { username: 'hocsinh2', pwHash: '729436b0114ab87dcae052cad8595b84fdc52c9b19f91d99d2c572b0c8d2b854', role: 'student', student_name: 'Học sinh Lớp 2', parent_contact: '', grade: 2, avatar: 'svg:wise-owl', status: 'active' },
+      { username: 'hocsinh3', pwHash: '76b402d3a40985efe0fc5ce7bfeea3e1259878aa74cb699d5e079783cb832dc4', role: 'student', student_name: 'Học sinh Lớp 3', parent_contact: '', grade: 3, avatar: 'svg:astro-cat', status: 'active' },
+      { username: 'hocsinh4', pwHash: 'f75a2be1275929447a62e7268d3dd2dd11baebb6c06ee33995a78d06313962a7', role: 'student', student_name: 'Học sinh Lớp 4', parent_contact: '', grade: 4, avatar: 'svg:math-bot', status: 'active' },
+      { username: 'hocsinh5', pwHash: '86924df815026c98c88ad94c1877a6748d70bc93c8cac3af542d30548095c84e', role: 'student', student_name: 'Học sinh Lớp 5', parent_contact: '', grade: 5, avatar: 'svg:genius-dragon', status: 'active' }
     ];
   }
 
@@ -498,7 +503,7 @@
       tr.innerHTML = `
         <td><code>${acc.username}</code></td>
         <td>
-          <code class="pw-mask" data-pw="${acc.password}">••••••</code>
+          <code class="pw-mask" data-pw="${acc.password || '🔒 (Mã hóa)'}">••••••</code>
           <button type="button" class="btn-secondary small toggle-pw-btn" style="padding:2px 6px;font-size:0.75rem;" title="Hiện/Ẩn mật khẩu">👁️</button>
         </td>
         <td>${renderAvatarHTML(acc.avatar, 22)} ${acc.student_name}</td>
@@ -648,8 +653,9 @@
         }
         userObj = remoteRes.user;
       } else {
+        const inputHash = await sha256(pass);
         const found = accounts.find(
-          (a) => a.username.toLowerCase() === uname && a.password === pass
+          (a) => a.username.toLowerCase() === uname && (a.pwHash ? a.pwHash === inputHash : a.password === pass)
         );
         if (!found) {
           $('login-error').textContent = 'Sai tên đăng nhập hoặc mật khẩu!';
